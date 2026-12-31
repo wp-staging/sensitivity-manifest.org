@@ -1,0 +1,14 @@
+name: Validate Sensitivity Manifest
+description: Check one or more JSON manifests against the bundled version 1 schema without uploading them.
+author: WP STAGING
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  files:
+    description: One workspace-relative file path per line. No shell expansion or globbing.
+    required: false
+    default: sensitivity-manifest.json
+runs:
+  using: node24
+  main: action.cjs

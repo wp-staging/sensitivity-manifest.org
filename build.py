@@ -51,7 +51,7 @@ def page(path,title,description,body,active=''):
 {validator_assets}<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/reference.css"><script defer src="/copy.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">Sensitivity Manifest</a><nav aria-label="Reference">{links}</nav></div></header>
 <main id="main" class="wrap">{body}</main>
-<footer><div class="wrap"><span>Maintained by <a href="https://wp-staging.com/">WP STAGING</a></span><a href="https://github.com/wp-staging/sensitivity-manifest.org">GitHub ↗</a><a href="/schema/v1.json">JSON Schema v1 ↗</a></div></footer></body></html>'''
+<footer><div class="wrap"><span>Maintained by <a href="https://wp-staging.com/">WP STAGING</a></span><a href="/tools/">CLI &amp; GitHub Action</a><a href="/ai-agents/">Claude Code &amp; Codex</a><a href="https://github.com/wp-staging/sensitivity-manifest.org">GitHub ↗</a><a href="/schema/v1.json">JSON Schema v1 ↗</a></div></footer></body></html>'''
 write('/schema/v1.json',schema_file.read_text())
 write('/starter/sensitivity-manifest.json',Path('starter.json').read_text())
 for asset in ('mark.svg','reference.css','copy.js','validator.css'):shutil.copyfile(asset,out/asset)
@@ -76,6 +76,11 @@ meanings={'email':'An email address, such as a billing contact.','username':'An 
 for key,word in [('categories','contains'),('types','type')]:
     tokens[key]='<dl>'+''.join('<dt><code>'+v['const']+'</code></dt><dd>'+e(v.get('description') or meanings[v['const']])+'</dd>' for v in schema['definitions'][word]['oneOf'])+'</dl>'
 md=MarkdownIt()
+for source,route,title,description in [
+    ('tools','/tools/','CLI and GitHub Action','Validate Sensitivity Manifest v1 offline with Node.js or check multiple manifests in GitHub Actions.'),
+    ('agents','/ai-agents/','Claude Code and Codex guide','Trace storage writes, draft a Sensitivity Manifest and review coverage with Claude Code or Codex.')
+]:
+    page(route,title,description,md.render(Path('content/'+source+'.md').read_text()))
 frameworks=md.render(Path('content/frameworks.md').read_text())
 for source in sorted(Path('platforms').glob('*.json')):
     raw=source.read_text()
