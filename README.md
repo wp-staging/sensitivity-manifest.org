@@ -1,5 +1,9 @@
 # Sensitivity Manifest
 
+[![Check reference](https://github.com/wp-staging/sensitivity-manifest.org/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/wp-staging/sensitivity-manifest.org/actions/workflows/check.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub_Marketplace-Validate_Sensitivity_Manifest-006253)](https://github.com/marketplace/actions/validate-sensitivity-manifest)
+[![Release](https://img.shields.io/github/v/release/wp-staging/sensitivity-manifest.org)](https://github.com/wp-staging/sensitivity-manifest.org/releases/latest)
+
 A small JSON file for teams that prepare staging sites, local development environments and AI sandboxes. It describes where software stores personal data and secrets. The reader decides how to handle each location.
 
 [Read the specification](https://sensitivity-manifest.org/spec/v1/) · [Validate in your browser](https://sensitivity-manifest.org/validator/) · [Download schema v1](https://sensitivity-manifest.org/schema/v1.json)
@@ -28,15 +32,15 @@ The examples in `platforms/` are fictional. Each platform needs a reader that re
 
 ## Validate in your project
 
-Download [sensitivity-manifest.cjs](https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/95f876a0f2d7efe4b80ce9a89969baadaab4bcf6/dist/sensitivity-manifest.cjs) and [verify its checksum](content/tools.md). Run `node sensitivity-manifest.cjs sensitivity-manifest.json` with Node.js 22 or newer. The CLI has no runtime package dependencies.
+Download [sensitivity-manifest.cjs](https://github.com/wp-staging/sensitivity-manifest.org/releases/download/v1.0.0/sensitivity-manifest.cjs) and [verify its checksum](content/tools.md). Run `node sensitivity-manifest.cjs sensitivity-manifest.json` with Node.js 22 or newer. The CLI has no runtime package dependencies.
 
 After checkout, add this step to a GitHub Actions workflow.
 
 ```yaml
-- uses: wp-staging/sensitivity-manifest.org@95f876a0f2d7efe4b80ce9a89969baadaab4bcf6
+- uses: wp-staging/sensitivity-manifest.org@99ced270f762513654dc81e76e52f1cf804f202c
 ```
 
-[CLI usage and workflow examples](content/tools.md) · [Claude Code and Codex instructions](content/agents.md)
+[CLI usage and workflow examples](https://sensitivity-manifest.org/tools/) · [Claude Code and Codex instructions](https://sensitivity-manifest.org/ai-agents/) · [Projects using the format](https://sensitivity-manifest.org/projects/)
 
 ## Run the checks
 

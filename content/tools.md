@@ -4,10 +4,10 @@ Check Sensitivity Manifest v1 files before you commit or merge them. The CLI and
 
 ## Download the CLI
 
-Use Node.js 22 or later. Save the [standalone CLI](https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/95f876a0f2d7efe4b80ce9a89969baadaab4bcf6/dist/sensitivity-manifest.cjs) as `sensitivity-manifest.cjs`. No package install is needed. The download requires network access. Validation runs locally without fetching schemas or uploading files.
+Use Node.js 22 or later. Save the [standalone CLI](https://github.com/wp-staging/sensitivity-manifest.org/releases/download/v1.0.0/sensitivity-manifest.cjs) as `sensitivity-manifest.cjs`. No package install is needed. The download requires network access. Validation runs locally without fetching schemas or uploading files.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/95f876a0f2d7efe4b80ce9a89969baadaab4bcf6/dist/sensitivity-manifest.cjs -o sensitivity-manifest.cjs
+curl -fsSL https://github.com/wp-staging/sensitivity-manifest.org/releases/download/v1.0.0/sensitivity-manifest.cjs -o sensitivity-manifest.cjs
 shasum -a 256 sensitivity-manifest.cjs
 ```
 
@@ -31,7 +31,15 @@ With `--json`, standard output contains an array of results with `file`, `valid`
 
 ## Add a GitHub Action
 
-Save this workflow in `.github/workflows/sensitivity-manifest.yml` in the repository containing your manifest. The default input is `sensitivity-manifest.json` at the repository root.
+[View the Action on GitHub Marketplace](https://github.com/marketplace/actions/validate-sensitivity-manifest) · [Release v1.0.0](https://github.com/wp-staging/sensitivity-manifest.org/releases/tag/v1.0.0)
+
+If your workflow already checks out the repository, add this step to follow the v1 series.
+
+```yaml
+- uses: wp-staging/sensitivity-manifest.org@v1
+```
+
+For a complete workflow pinned to the v1.0.0 Action commit, save the following as `.github/workflows/sensitivity-manifest.yml`. The default input is `sensitivity-manifest.json` at the repository root.
 
 ```yaml
 name: Validate manifest
@@ -45,7 +53,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: wp-staging/sensitivity-manifest.org@95f876a0f2d7efe4b80ce9a89969baadaab4bcf6
+      - uses: wp-staging/sensitivity-manifest.org@99ced270f762513654dc81e76e52f1cf804f202c
 ```
 
 For multiple manifests, add this block to the validation step under `uses`. Provide one path per line, relative to the checked-out workspace. Patterns and shell expressions are not expanded. Missing files and paths resolving outside the workspace fail the check.

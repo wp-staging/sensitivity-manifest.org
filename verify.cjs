@@ -20,7 +20,21 @@ const urls=[...fs.readFileSync('public/sitemap.xml','utf8').matchAll(/<loc>(.*?)
  await p.goto(u)
  const check=await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelectorAll('h1').length,document.querySelector('link[rel=canonical]').href,document.querySelectorAll('button[hidden]').length])
  assert.deepEqual(check,[width,1,u,0])
- for(const block of await p.locator('figure pre code').all())JSON.parse(await block.textContent())
+ for(const block of await p.locator('figure:not(.snippet) pre code').all())JSON.parse(await block.textContent())
+ if(width===1440 && ['/tools/','/ai-agents/','/plugin-authors/','/spec/v1/'].includes(new URL(u).pathname)){
+   const snippets=await p.locator('figure.snippet').all()
+   assert.ok(snippets.length>0)
+   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}}))
+   for(const snippet of snippets){
+     await snippet.locator('button').click()
+     const value=await p.evaluate(()=>window.copied)
+     assert.equal(value,await snippet.locator('code').textContent())
+     assert.ok(value.length>0)
+   }
+ }
+ if(u===origin+'/tools/'){
+   assert.ok(await p.locator('figure.snippet code').evaluateAll(nodes=>nodes.some(n=>n.textContent.startsWith('        with:'))))
+ }
  if(u===origin+'/'){
  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}}))
  await p.locator('button').click()
