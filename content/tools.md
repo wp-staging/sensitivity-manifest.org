@@ -4,23 +4,23 @@ Check Sensitivity Manifest v1 files before you commit or merge them. The CLI and
 
 ## Download the CLI
 
-Use Node.js 22 or later. Save the [standalone CLI](https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/4213701e6a3dd3b5ada3ddf07b6f68a4931830a7/dist/manifest.cjs) as `manifest.cjs`. No package install is needed. The download requires network access. Validation runs locally without fetching schemas or uploading files.
+Use Node.js 22 or later. Save the [standalone CLI](https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/95f876a0f2d7efe4b80ce9a89969baadaab4bcf6/dist/sensitivity-manifest.cjs) as `sensitivity-manifest.cjs`. No package install is needed. The download requires network access. Validation runs locally without fetching schemas or uploading files.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/4213701e6a3dd3b5ada3ddf07b6f68a4931830a7/dist/manifest.cjs -o manifest.cjs
-shasum -a 256 manifest.cjs
+curl -fsSL https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/95f876a0f2d7efe4b80ce9a89969baadaab4bcf6/dist/sensitivity-manifest.cjs -o sensitivity-manifest.cjs
+shasum -a 256 sensitivity-manifest.cjs
 ```
 
-Check the output against `2e24776e8c94d4ba5e2737d9afac459c0d8000b8563155628c7211e18fcbe4ea` before running the file. On systems with GNU coreutils you can use `sha256sum manifest.cjs`.
+Check the output against `42ab3235bfca9ca3f68f42cad7228771e298d8936916d3df8877c05f32838879` before running the file. On systems with GNU coreutils you can use `sha256sum sensitivity-manifest.cjs`.
 
 ## Check files
 
 Run the first command in the folder containing `sensitivity-manifest.json`. Supply paths for other filenames. The last example reads one document from standard input.
 
 ```sh
-node manifest.cjs
-node manifest.cjs plugins/shop/sensitivity-manifest.json services/dispatch.json
-node manifest.cjs --json - < sensitivity-manifest.json
+node sensitivity-manifest.cjs
+node sensitivity-manifest.cjs plugins/shop/sensitivity-manifest.json services/dispatch.json
+node sensitivity-manifest.cjs --json - < sensitivity-manifest.json
 ```
 
 With `--json`, standard output contains an array of results with `file`, `valid` and `message`. Unreadable inputs also carry `inputError`. Diagnostics may include file paths, property names and field locations. Keep actual customer values out of manifests.
@@ -31,7 +31,7 @@ With `--json`, standard output contains an array of results with `file`, `valid`
 
 ## Add a GitHub Action
 
-Save this workflow in `.github/workflows/manifest.yml` in the repository containing your manifest. The default input is `sensitivity-manifest.json` at the repository root.
+Save this workflow in `.github/workflows/sensitivity-manifest.yml` in the repository containing your manifest. The default input is `sensitivity-manifest.json` at the repository root.
 
 ```yaml
 name: Validate manifest
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: wp-staging/sensitivity-manifest.org@4213701e6a3dd3b5ada3ddf07b6f68a4931830a7
+      - uses: wp-staging/sensitivity-manifest.org@95f876a0f2d7efe4b80ce9a89969baadaab4bcf6
 ```
 
 For multiple manifests, add this block to the validation step under `uses`. Provide one path per line, relative to the checked-out workspace. Patterns and shell expressions are not expanded. Missing files and paths resolving outside the workspace fail the check.

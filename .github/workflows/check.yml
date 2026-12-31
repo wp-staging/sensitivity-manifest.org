@@ -26,4 +26,4 @@ jobs:
             starter.json
             platforms/go.json
       - run: cp starter.json sensitivity-manifest.json
-      - uses: wp-staging/sensitivity-manifest.org@4213701e6a3dd3b5ada3ddf07b6f68a4931830a7
+      - uses: wp-staging/sensitivity-manifest.org@95f876a0f2d7efe4b80ce9a89969baadaab4bcf6

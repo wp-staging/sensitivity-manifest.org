@@ -6,7 +6,7 @@ Use an agent to trace storage writes and draft a Sensitivity Manifest. Give it a
 
 Use an isolated checkout with no live credentials, environment files, private logs, real uploads, database dumps or production connections. Limit filesystem access and network permissions separately. Instructions alone cannot enforce isolation. Check your provider's data handling before sharing proprietary source.
 
-Place [schema v1](/schema/v1.json) at `schema/v1.json` and the [verified CLI](/tools/) at `manifest.cjs` in the workspace. Review existing project instructions before adding anything.
+Place [schema v1](/schema/v1.json) at `schema/v1.json` and the [verified CLI](/tools/) at `sensitivity-manifest.cjs` in the workspace. Review existing project instructions before adding anything.
 
 ## Configure the agent
 
@@ -19,7 +19,7 @@ Do not read secrets, customer files, production logs or live services.
 Describe field names and types. Never copy real values into the manifest.
 Trace each declaration to a source file and line in your review summary.
 Flag dynamic storage and unknown coverage for a human decision.
-Run node manifest.cjs and report the exit status and remaining gaps.
+Run node sensitivity-manifest.cjs and report the exit status and remaining gaps.
 ```
 
 ## Inventory before editing
@@ -41,7 +41,7 @@ After reviewing the inventory, give the agent the approved scope. For WordPress 
 Create or update sensitivity-manifest.json from the approved inventory.
 Preserve existing declarations. Explain conflicts before replacing any.
 Use the local v1 schema. Never label an unknown field notSensitive.
-Run node manifest.cjs --json sensitivity-manifest.json and fix any errors.
+Run node sensitivity-manifest.cjs --json sensitivity-manifest.json and fix any errors.
 Return the diff, the validation result and the unresolved locations.
 Do not commit, publish, copy a live site or change application behavior.
 ```

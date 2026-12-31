@@ -28,12 +28,12 @@ The examples in `platforms/` are fictional. Each platform needs a reader that re
 
 ## Validate in your project
 
-Download [manifest.cjs](https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/4213701e6a3dd3b5ada3ddf07b6f68a4931830a7/dist/manifest.cjs) and [verify its checksum](content/tools.md). Run `node manifest.cjs sensitivity-manifest.json` with Node.js 22 or newer. The CLI has no runtime package dependencies.
+Download [sensitivity-manifest.cjs](https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/95f876a0f2d7efe4b80ce9a89969baadaab4bcf6/dist/sensitivity-manifest.cjs) and [verify its checksum](content/tools.md). Run `node sensitivity-manifest.cjs sensitivity-manifest.json` with Node.js 22 or newer. The CLI has no runtime package dependencies.
 
 After checkout, add this step to a GitHub Actions workflow.
 
 ```yaml
-- uses: wp-staging/sensitivity-manifest.org@4213701e6a3dd3b5ada3ddf07b6f68a4931830a7
+- uses: wp-staging/sensitivity-manifest.org@95f876a0f2d7efe4b80ce9a89969baadaab4bcf6
 ```
 
 [CLI usage and workflow examples](content/tools.md) · [Claude Code and Codex instructions](content/agents.md)
