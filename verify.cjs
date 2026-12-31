@@ -37,9 +37,12 @@ const urls=[...fs.readFileSync('public/sitemap.xml','utf8').matchAll(/<loc>(.*?)
  }
  if(u===origin+'/'){
  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}}))
- await p.locator('button').click()
- assert.deepEqual(JSON.parse(await p.evaluate(()=>window.copied)),JSON.parse(fs.readFileSync('starter.json')))
  if(width!==320)await p.screenshot({path:'home'+width+'.png',fullPage:true})
+ assert.equal(await p.getByRole('link',{name:/GitHub Marketplace/}).getAttribute('href'),'https://github.com/marketplace/actions/validate-sensitivity-manifest')
+ await p.getByRole('button',{name:'Copy workflow step'}).click()
+ assert.equal(await p.evaluate(()=>window.copied),'- name: Validate Sensitivity Manifest\n  uses: wp-staging/sensitivity-manifest.org@v1.0.0')
+ await p.locator('figure:not(.snippet) button').click()
+ assert.deepEqual(JSON.parse(await p.evaluate(()=>window.copied)),JSON.parse(fs.readFileSync('starter.json')))
  }
  if(u===origin+'/validator/'){
    await p.waitForFunction(()=>!document.getElementById('validate').disabled, null, {timeout:3000})

@@ -61,9 +61,14 @@ page('/validator/','Validate a Sensitivity Manifest','Validate a JSON manifest a
 page('/','A data map for staging and development','Describe sensitive data in WordPress plugins, frameworks and custom applications. Validate JSON locally before preparing staging copies or AI sandboxes.',f'''
 <section class="hero"><div><small>Open format &nbsp; / &nbsp; Version 1</small>
 <h1>Where does your software store sensitive data?</h1>
-<p>A Sensitivity Manifest tells staging tools which tables, settings and files hold personal data or secrets. We recommend it for WordPress plugins, <a href="/frameworks/">other frameworks and custom code</a> that supply data to development environments or AI sandboxes.</p>
-<div class="actions"><a href="/validator/">Validate a manifest →</a><a href="/spec/v1/">Read the specification</a></div>
-<div class="badges"><a href="{marketplace}">GitHub Marketplace ↗</a><a href="{release}">Release v1.0.0 ↗</a></div></div>
+<p>Map personal data and secrets before copying a site for development or an AI sandbox. We recommend a Sensitivity Manifest for WordPress plugins, <a href="/frameworks/">other frameworks and custom code</a>.</p>
+<div class="actions"><a href="/validator/">Validate a manifest →</a><a class="marketplace" href="{marketplace}">GitHub Marketplace ↗</a></div>
+<figure class="snippet install">
+<figcaption>GitHub Actions · YAML<button type="button" aria-label="Copy workflow step" hidden>Copy</button></figcaption>
+<pre tabindex="0"><code>- name: Validate Sensitivity Manifest
+  uses: <span>wp-staging/sensitivity-manifest.org@v1.0.0</span></code></pre>
+</figure>
+<div class="install-links"><a href="/tools/#add-a-github-action">Full workflow</a><a href="{release}">Release v1.0.0</a><a href="/spec/v1/">Specification</a></div></div>
 {code(Path('starter.json').read_text())}</section>
 <div class="paths"><a href="/site-owners/"><small>01 &nbsp; Site owners</small><strong>Check a copy ↗</strong>Find out what a developer or AI agent could see before you share a site.</a>
 <a href="/examples/"><small>02 &nbsp; Plugin authors</small><strong>Study real examples ↗</strong>Explore 14 manifests, from WordPress core to WooCommerce order metadata.</a>
