@@ -10,11 +10,10 @@ for (const name of fs.readdirSync('platforms').sort()) {
   const example = require('./platforms/' + name)
   examples[example.platform] = example
 }
-build({
-  bundle:true, minify:true, platform:'browser', outfile:'public/check.js',
+const shared = {
+  bundle:true, minify:true, mainFields:['module','main'],
   footer:{js:['ajv/LICENSE','jsonc-parser/LICENSE.md','fast-deep-equal/LICENSE'].map(file =>
-    '/*! '+file+'\n'+fs.readFileSync('node_modules/'+file,'utf8')+'\n*/').join('\n')},
-  entryPoints:['validator.js'], define:{STARTERS:JSON.stringify(examples)},
+    '/*! '+file+'\n'+fs.readFileSync('node_modules/'+file,'utf8').replace(/\r\n/g,'\n').trimEnd()+'\n*/').join('\n')},
   plugins:[{
     name:'schema-v1',
     setup(builder) {
@@ -22,4 +21,8 @@ build({
       builder.onLoad({filter:/.*/,namespace:'manifest'}, () => ({contents:compiled,resolveDir:process.cwd()}))
     }
   }]
-}).catch(() => {process.exitCode = 1})
+}
+Promise.all([
+  build({...shared, platform:'browser', outfile:'public/check.js', entryPoints:['validator.js'], define:{STARTERS:JSON.stringify(examples)}}),
+  build({...shared, platform:'node', outfile:'dist/manifest.cjs', entryPoints:['cli.cjs']})
+]).catch(() => {process.exitCode = 1})

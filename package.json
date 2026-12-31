@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node compile.cjs && python3 build.py",
-    "test": "npm run build && node verify.cjs"
+    "test": "npm run build && node --test test-tools.cjs && node verify.cjs"
   },
   "devDependencies": {
     "ajv": "8.21.0",
