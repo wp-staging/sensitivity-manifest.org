@@ -26,6 +26,18 @@ We recommend a manifest for [WordPress plugins](starter.json), [Laravel](platfor
 
 The examples in `platforms/` are fictional. Each platform needs a reader that resolves the storage names and applies a policy. [Clean Room in WP Staging Pro](https://wp-staging.com/clean-room/) is a WordPress reference implementation. A passing schema check alone cannot establish that a dataset is safe to share.
 
+## Validate in your project
+
+Download [manifest.cjs](https://raw.githubusercontent.com/wp-staging/sensitivity-manifest.org/4213701e6a3dd3b5ada3ddf07b6f68a4931830a7/dist/manifest.cjs) and [verify its checksum](content/tools.md). Run `node manifest.cjs sensitivity-manifest.json` with Node.js 22 or newer. The CLI has no runtime package dependencies.
+
+After checkout, add this step to a GitHub Actions workflow.
+
+```yaml
+- uses: wp-staging/sensitivity-manifest.org@4213701e6a3dd3b5ada3ddf07b6f68a4931830a7
+```
+
+[CLI usage and workflow examples](content/tools.md) · [Claude Code and Codex instructions](content/agents.md)
+
 ## Run the checks
 
 Use Python 3.11 or later, Node.js 22 or later, npm and Google Chrome. From the repository root in an activated Python virtual environment run

@@ -43,6 +43,8 @@ For CI, keep a reviewed copy of the schema in the project. Test a valid file and
 
 ## Ask an AI assistant for a draft
 
+Follow the [Claude Code and Codex guide](/ai-agents/) for project instructions, a review workflow and a worked example. Use the [CLI and GitHub Action](/tools/) to check changes in each pull request.
+
 Share reviewed source files in an isolated workspace. Keep production credentials, customer exports, live endpoints and database access outside it. Use this prompt with the schema and the relevant code.
 
 ```text
