@@ -26,7 +26,7 @@ function run(files, json) {
 }
 
 function main(args) {
-  const usage = 'Usage: node manifest.cjs [--json] [file.json ... | -]'
+  const usage = 'Usage: node sensitivity-manifest.cjs [--json] [file.json ... | -]'
   if (args.includes('--help')) {
     console.log(usage)
     return 0

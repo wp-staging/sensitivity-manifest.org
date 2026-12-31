@@ -19,7 +19,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: git diff --exit-code --stat -- dist/manifest.cjs
+      - run: git diff --exit-code --stat -- dist/sensitivity-manifest.cjs
       - uses: ./
         with:
           files: |

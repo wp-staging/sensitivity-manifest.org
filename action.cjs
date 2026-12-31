@@ -1,6 +1,6 @@
 const {realpathSync} = require('node:fs')
 const {isAbsolute, relative, resolve, sep} = require('node:path')
-const {run} = require('./dist/manifest.cjs')
+const {run} = require('./dist/sensitivity-manifest.cjs')
 
 function workspacePath(root, file) {
   if (isAbsolute(file)) throw new Error()

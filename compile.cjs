@@ -24,5 +24,5 @@ const shared = {
 }
 Promise.all([
   build({...shared, platform:'browser', outfile:'public/check.js', entryPoints:['validator.js'], define:{STARTERS:JSON.stringify(examples)}}),
-  build({...shared, platform:'node', outfile:'dist/manifest.cjs', entryPoints:['cli.cjs']})
+  build({...shared, platform:'node', outfile:'dist/sensitivity-manifest.cjs', entryPoints:['cli.cjs']})
 ]).catch(() => {process.exitCode = 1})
