@@ -1,0 +1,16 @@
+.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);margin-top:32px}
+.workspace :is(button,select,.picker){font:600 15px/1.5 "Segoe UI",sans-serif;border:1px solid var(--green);padding:9px 16px;border-radius:6px;cursor:pointer;background:var(--green);color:white}
+.workspace button:hover,.workspace .picker:hover{background:var(--ink)}
+.workspace #clear,.workspace select#platform,.workspace .picker{color:var(--green);background:var(--paper)}
+.workspace .picker:hover{background:#e6ede7}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:14px var(--mono)}
+.picker{position:relative;margin-left:auto}
+.picker:focus-within{outline:3px solid #df702a}
+.picker input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+textarea{display:block;width:100%;background:#102e2a;color:#ecf6ed;resize:vertical;min-height:200px;border-radius:8px;font:15px/1.45 var(--mono);padding:18px;margin:12px 0;box-sizing:border-box}
+textarea::placeholder{color:#bfd2ce}
+.results select{width:100%;margin:8px 0 12px}
+#result{border-left:4px solid var(--edge);background:#eff0e9;padding:16px;margin:10px 0;font-weight:600}
+#result[data-state=ok]{color:var(--green);border-color:currentColor;background:#e0efe6}
+#result[data-state=error]{color:#923012;border-color:currentColor;background:#ffeadf}
+@media(max-width:800px){.workspace{grid-template-columns:100%}.workspace textarea{height:280px}.picker{margin-left:0}}

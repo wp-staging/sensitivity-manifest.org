@@ -1,0 +1,65 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-11",
+  "platform": "wordpress",
+  "name": "woocommerce-gateway-stripe",
+  "description": "Stripe credentials, live and test, and the Stripe ids stored with orders and users.",
+
+  "tableGroups": {
+    "@orderMeta": ["postmeta", "wc_orders_meta"]
+  },
+
+  "settings": {
+    "woocommerce_stripe_settings": {
+      "testmode": { "testModeValue": "yes" },
+
+      "publishable_key": "notSensitive",
+      "secret_key":      "secret",
+      "webhook_secret":  "secret",
+      "refresh_token":   "secret",
+      "webhook_data": {
+        "secret":         "secret",
+        "signing_secret": "secret"
+      },
+
+      "test_publishable_key": "notSensitive",
+      "test_secret_key":      "notSensitive",
+      "test_webhook_secret":  "notSensitive",
+      "test_refresh_token":   "secret",
+      "test_webhook_data":    "notSensitive"
+    },
+
+    "wcstripe_cache_live_*": "disposableData"
+  },
+
+  "tables": {
+    "posts": {
+      "rows": [
+        {
+          "where": { "post_type": ["wc_stripe_event"] },
+          "contains": "disposableData"
+        }
+      ]
+    },
+
+    "@orderMeta": {
+      "metaKeys": {
+        "_stripe_customer_id":         "personal",
+        "_stripe_source_id":           "personal",
+        "_stripe_intent_id":           "personal",
+        "_stripe_setup_intent":        "personal",
+        "_stripe_mandate_id":          "personal",
+        "_stripe_card_id":             "personal",
+        "_stripe_refund_id":           "personal",
+        "_stripe_checkout_session_id": "personal"
+      }
+    },
+
+    "usermeta": {
+      "metaKeys": {
+        "{prefix}_stripe_customer_id": "customerData"
+      }
+    }
+  }
+}

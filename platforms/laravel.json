@@ -1,0 +1,18 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "platform": "laravel",
+  "name": "acme/parcel-desk",
+  "tables": {
+    "shipments": {
+      "contains": "customerData",
+      "columns": {
+        "recipient_email": "email",
+        "delivery_address": "address"
+      }
+    }
+  },
+  "paths": {
+    "{storage}/parcel-labels": "customerData"
+  }
+}

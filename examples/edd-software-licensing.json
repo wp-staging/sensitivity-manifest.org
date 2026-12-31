@@ -1,0 +1,67 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-21",
+  "platform": "wordpress",
+  "name": "edd-software-licensing",
+  "versions": ">=3.0 <4.0",
+  "description": "License keys, activations and license logs Easy Digital Downloads - Software Licensing stores. Its renewal reminders are reusable templates with placeholders; newer versions keep them in edd_emails.",
+
+  "tables": {
+    "edd_licenses": {
+      "contains": "customerData",
+      "columns": {
+        "license_key": "secret"
+      }
+    },
+
+    "edd_licensemeta": {
+      "contains": "customerData",
+      "metaKeys": {
+        "sites": "customerData"
+      }
+    },
+
+    "edd_license_activations": {
+      "contains": "customerData",
+      "columns": {
+        "site_name": "url"
+      }
+    },
+
+    "edd_license_activationmeta":  { "contains": "customerData" },
+    "edd_license_activations_data": { "contains": "customerData" },
+
+    "edd_logs_licenses":    { "contains": "disposableData" },
+    "edd_logs_licensemeta": { "contains": "disposableData" },
+
+    "posts": {
+      "rows": [
+        {
+          "where": { "post_type": ["edd_license", "edd_license_log"] },
+          "contains": "disposableData"
+        }
+      ]
+    },
+
+    "postmeta": {
+      "metaKeys": {
+        "_edd_sl_key":           "secrets",
+        "_edd_sl_keys":          "secrets",
+        "_edd_sl_sites":         "secrets",
+        "_edd_sl_license_sites": "secrets",
+        "_edd_sl_renewal_key":   "secrets"
+      }
+    },
+
+    "edd_ordermeta": {
+      "metaKeys": {
+        "_edd_sl_renewal_key": "secrets"
+      }
+    }
+  },
+
+  "settings": {
+    "edd_sl_renewal_notices": "notSensitive"
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sensitivity-manifest.org/schema/v1.json",
+  "title": "Sensitivity Manifest",
+  "description": "Describes where a piece of software stores sensitive data, for staging and development copies of a site. A manifest states what the data is. It carries no instruction for a tool. The format is not tied to one platform: the platform property names the one a manifest is written for, a content management system, a framework or, for an application built without one, its language, such as wordpress, laravel, django, rails, spring, nextjs, go or rust, and the words that say what data is are the same on each.",
+  "type": "object",
+  "required": ["manifestVersion", "platform", "name"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The address of this schema."
+    },
+    "manifestVersion": {
+      "description": "The version of the format the manifest is written in. A reader of version 1 accepts every 1.x.",
+      "oneOf": [
+        { "const": 1 },
+        { "type": "string", "pattern": "^1(\\.[0-9]+)*$" }
+      ]
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "The date the manifest was last changed, written 2026-12-10."
+    },
+    "platform": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "examples": ["wordpress", "drupal", "laravel", "symfony", "django", "rails", "spring", "aspnet", "nextjs", "express", "go", "rust"],
+      "description": "The platform the software runs on, in lower case. A content management system: wordpress, drupal. A framework: laravel, symfony, django, rails, spring, aspnet, nextjs, express. For an application built without one, its language: go, rust, php, python, java, node. Any other name is allowed. The platform says what settings, {prefix} and the path tokens mean. A reader takes only the manifests of a platform it knows."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "examples": ["woocommerce", "laravel/cashier", "github.com/acme/shop"],
+      "description": "The name the platform knows the software by. On wordpress: the plugin's folder name, or wordpress for WordPress itself. Elsewhere: the name in the platform's package manager, such as the Composer package laravel/cashier, a Go module path, a Rust crate, an npm or a PyPI package, or the application's own name."
+    },
+    "versions": {
+      "type": "string",
+      "pattern": "^\\s*(>=|<=|>|<|=)[0-9]+(\\.[0-9]+)*(\\s+(>=|<=|>|<|=)[0-9]+(\\.[0-9]+)*)*\\s*$",
+      "description": "The versions of the software the author checked, written \">=8.2 <11.0\". The manifest applies outside that range too; the software is then reported as not verified."
+    },
+    "description": {
+      "type": "string",
+      "description": "What the software stores, in a sentence or two."
+    },
+    "tableGroups": {
+      "type": "object",
+      "description": "Named lists of tables that share meta keys. A name starts with @.",
+      "propertyNames": { "pattern": "^@" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" }
+      }
+    },
+    "tables": {
+      "type": "object",
+      "description": "The database tables, named without the site's table prefix. A name may end in * to mean \"starts with\", or name a table group.",
+      "propertyNames": { "pattern": "^(@.+|[A-Za-z0-9_]+\\*?)$" },
+      "patternProperties": {
+        "^@": { "$ref": "#/definitions/tableGroupEntry" },
+        "\\*$": { "$ref": "#/definitions/tablePrefixEntry" }
+      },
+      "additionalProperties": { "$ref": "#/definitions/table" }
+    },
+    "settings": {
+      "type": "object",
+      "description": "Entries of the platform's settings store by name. On wordpress: rows of the options table by option name. Another platform names its own store. A name may end in * to mean \"starts with\".",
+      "propertyNames": { "minLength": 1, "not": { "const": "*" } },
+      "additionalProperties": { "$ref": "#/definitions/setting" }
+    },
+    "paths": {
+      "type": "object",
+      "description": "Folders and files, each starting with a token the platform defines. On wordpress: {uploads}/name below the uploads folder, {content}/name below the content folder. A * stands for any part of one name and never for a /, such as {content}/license-checks-*.txt. Another platform names its own, such as {storage}/folder on laravel. A platform without well-known base folders, such as a language, has no tokens and leaves paths out.",
+      "propertyNames": { "pattern": "^\\{[a-z]+\\}/(?!.*\\.\\.)[^/].*$" },
+      "additionalProperties": { "$ref": "#/definitions/contains" }
+    }
+  },
+  "patternProperties": {
+    "^x-": { "$ref": "#/definitions/noNull" }
+  },
+  "additionalProperties": false,
+  "if": {
+    "required": ["platform"],
+    "properties": { "platform": { "const": "wordpress" } }
+  },
+  "then": {
+    "description": "What holds on wordpress only: the options table is described under settings, never as a table, and a path starts with {uploads}/ or {content}/.",
+    "properties": {
+      "tableGroups": {
+        "additionalProperties": { "items": { "pattern": "^(?!options$)" } }
+      },
+      "tables": {
+        "propertyNames": { "pattern": "^(?!options$)" }
+      },
+      "paths": {
+        "propertyNames": { "pattern": "^\\{(uploads|content)\\}/" }
+      }
+    }
+  },
+
+  "definitions": {
+    "noNull": {
+      "description": "A value with no null anywhere inside it; a reader reads a null as \"not stated\".",
+      "not": { "const": null },
+      "items": { "$ref": "#/definitions/noNull" },
+      "patternProperties": { ".*": { "$ref": "#/definitions/noNull" } }
+    },
+    "columnName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contains": {
+      "description": "What a table, a set of rows, a meta key, a setting or a folder contains.",
+      "oneOf": [
+        { "const": "customerData", "description": "Belongs to customers. Whatever in it identifies a person is typed, column by column." },
+        { "const": "secrets", "description": "Keys, tokens and stored payment methods." },
+        { "const": "disposableData", "description": "A copy works without it, and nobody needs it on a staging site: sessions, carts, caches, transients, logs, queued e-mails, scheduled notices, leftovers of an older version." },
+        { "const": "notSensitive", "description": "Reviewed, and nothing in it is sensitive." }
+      ]
+    },
+    "type": {
+      "description": "What one value is. A column that is not named is not sensitive.",
+      "oneOf": [
+        { "const": "email" },
+        { "const": "username" },
+        { "const": "firstName" },
+        { "const": "lastName" },
+        { "const": "fullName" },
+        { "const": "company" },
+        { "const": "phone" },
+        { "const": "address" },
+        { "const": "city" },
+        { "const": "postcode" },
+        { "const": "ipAddress" },
+        { "const": "userAgent" },
+        { "const": "url", "description": "A web address or a host name, such as a site a licence is activated on." },
+        { "const": "personal", "description": "Anything else about a person: a note, a second address line, an id at a payment provider." },
+        { "const": "secret", "description": "A key, token or password." },
+        { "const": "notSensitive", "description": "Reviewed, and not a secret although it may look like one: a publishable key, a test key." }
+      ]
+    },
+    "columns": {
+      "type": "object",
+      "description": "The type of each column that holds something sensitive.",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": { "$ref": "#/definitions/type" }
+    },
+    "metaKeys": {
+      "type": "object",
+      "description": "Meta keys of a key-and-value table. A key states the type of its value, or what its row contains. {prefix} stands for the site's table prefix; a key may end in * to mean \"starts with\".",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": {
+        "anyOf": [
+          { "$ref": "#/definitions/type" },
+          { "$ref": "#/definitions/contains" }
+        ]
+      }
+    },
+    "rows": {
+      "type": "array",
+      "description": "Parts of the table that hold something other than the rest of it.",
+      "items": {
+        "type": "object",
+        "required": ["where"],
+        "properties": {
+          "where": {
+            "type": "object",
+            "description": "Which rows: each column mapped to the list of values that select them.",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": ["string", "number", "boolean"] }
+            }
+          },
+          "contains": { "$ref": "#/definitions/contains" },
+          "columns": { "$ref": "#/definitions/columns" },
+          "description": { "type": "string" }
+        },
+        "patternProperties": { "^x-": { "$ref": "#/definitions/noNull" } },
+        "additionalProperties": false,
+        "if": {
+          "required": ["contains"],
+          "properties": { "contains": { "const": "notSensitive" } }
+        },
+        "then": {
+          "properties": { "columns": { "maxProperties": 0 } }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "contains": { "$ref": "#/definitions/contains" },
+        "columns": { "$ref": "#/definitions/columns" },
+        "metaKeys": { "$ref": "#/definitions/metaKeys" },
+        "rows": { "$ref": "#/definitions/rows" },
+        "userColumn": {
+          "$ref": "#/definitions/columnName",
+          "description": "The column holding the user id, where a table mixes customers and staff."
+        },
+        "metaKeyColumn": {
+          "$ref": "#/definitions/columnName",
+          "description": "The column holding the meta key, in a key-and-value table."
+        },
+        "metaValueColumn": {
+          "$ref": "#/definitions/columnName",
+          "description": "The column holding the meta value, in a key-and-value table."
+        },
+        "description": { "type": "string" }
+      },
+      "patternProperties": { "^x-": { "$ref": "#/definitions/noNull" } },
+      "additionalProperties": false
+    },
+    "tableGroupEntry": {
+      "description": "What the tables of a group share. A group cannot state what it contains; each table says that for itself.",
+      "allOf": [
+        { "$ref": "#/definitions/table" },
+        { "not": { "required": ["contains"] } }
+      ]
+    },
+    "tablePrefixEntry": {
+      "description": "Every table whose name starts with this. It can only state what those tables contain.",
+      "type": "object",
+      "properties": {
+        "contains": { "$ref": "#/definitions/contains" },
+        "description": { "type": "string" }
+      },
+      "patternProperties": { "^x-": { "$ref": "#/definitions/noNull" } },
+      "additionalProperties": false
+    },
+    "setting": {
+      "description": "What a whole setting contains, or the types of its fields.",
+      "anyOf": [
+        { "const": "secrets" },
+        { "const": "disposableData" },
+        { "const": "notSensitive" },
+        { "const": "secret", "description": "The setting's whole value is one key, token or password." },
+        { "$ref": "#/definitions/licenseKey" },
+        {
+          "allOf": [
+            { "$ref": "#/definitions/settingFields" },
+            { "not": { "$ref": "#/definitions/singleKeyTestModeValue" } }
+          ]
+        }
+      ]
+    },
+    "settingFields": {
+      "type": "object",
+      "description": "The fields of a setting that holds an array, nested as the array is.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "anyOf": [
+          { "$ref": "#/definitions/type" },
+          { "$ref": "#/definitions/licenseKey" },
+          { "$ref": "#/definitions/testModeValue" },
+          {
+            "allOf": [
+              { "$ref": "#/definitions/settingFields" },
+              { "not": { "$ref": "#/definitions/singleKeyTestModeValue" } }
+            ]
+          }
+        ]
+      }
+    },
+    "licenseKey": {
+      "const": "licenseKey",
+      "description": "The licence of this software itself, which unlocks its own features or updates. Not an API key, a token or a password, which are secret, and not a licence the site sells to its customers, which is customerData."
+    },
+    "testModeValue": {
+      "type": "object",
+      "description": "The field switches an integration between live and test, and this value means test.",
+      "required": ["testModeValue"],
+      "properties": {
+        "testModeValue": { "type": ["string", "number", "boolean"] }
+      },
+      "additionalProperties": false
+    },
+    "singleKeyTestModeValue": {
+      "description": "A node whose only property is testModeValue. A reader reads such a node as a directive, never as fields.",
+      "required": ["testModeValue"],
+      "maxProperties": 1
+    }
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-27",
+  "platform": "wordpress",
+  "name": "woocommerce",
+  "versions": ">=8.2 <12.0",
+  "description": "Customer data and credentials WooCommerce stores, in its own tables and in WordPress's.",
+
+  "tableGroups": {
+    "@orderMeta": ["postmeta", "wc_orders_meta"]
+  },
+
+  "tables": {
+    "woocommerce_sessions":       { "contains": "disposableData" },
+    "woocommerce_log":            { "contains": "disposableData" },
+    "woocommerce_payment_token*": { "contains": "secrets" },
+    "woocommerce_api_keys":       { "contains": "secrets" },
+    "wc_webhooks":                { "contains": "secrets" },
+    "wc_rate_limits":             { "contains": "disposableData" },
+    "wc_ucp_idempotency_keys":    {
+      "contains": "disposableData",
+      "description": "Since 11.4, the answers to cart and checkout requests made through the Universal Commerce Protocol, kept a day so a retry gets the same answer."
+    },
+
+    "wc_order_stats":             { "contains": "customerData" },
+    "wc_order_product_lookup":    { "contains": "customerData" },
+    "wc_order_tax_lookup":        { "contains": "customerData" },
+    "wc_order_coupon_lookup":     { "contains": "customerData" },
+    "woocommerce_order_items":    { "contains": "customerData" },
+    "woocommerce_order_itemmeta": {
+      "contains": "customerData",
+      "metaKeys": { "coupon_data": "personal" },
+      "description": "Until 8.6, coupon_data holds the whole coupon an order used, with the emails it is limited to."
+    },
+
+    "wc_stock_notificationmeta":  { "contains": "disposableData" },
+
+    "wc_orders": {
+      "contains": "customerData",
+      "columns": {
+        "billing_email":  "email",
+        "ip_address":     "ipAddress",
+        "user_agent":     "userAgent",
+        "customer_note":  "personal",
+        "transaction_id": "personal"
+      }
+    },
+
+    "wc_order_addresses": {
+      "contains": "customerData",
+      "columns": {
+        "first_name": "firstName",
+        "last_name":  "lastName",
+        "company":    "company",
+        "address_1":  "address",
+        "address_2":  "personal",
+        "city":       "city",
+        "postcode":   "postcode",
+        "email":      "email",
+        "phone":      "phone"
+      }
+    },
+
+    "wc_orders_meta": { "contains": "customerData" },
+
+    "wc_order_operational_data": {
+      "contains": "customerData",
+      "columns": { "order_key": "secret" }
+    },
+
+    "wc_customer_lookup": {
+      "contains": "customerData",
+      "columns": {
+        "username":       "username",
+        "first_name":     "firstName",
+        "last_name":      "lastName",
+        "email":          "email",
+        "postcode":       "postcode",
+        "city":           "city",
+        "billing_phone":  "phone",
+        "shipping_phone": "phone"
+      }
+    },
+
+    "wc_download_log": {
+      "contains": "customerData",
+      "columns": { "user_ip_address": "ipAddress" }
+    },
+
+    "woocommerce_downloadable_product_permissions": {
+      "contains": "customerData",
+      "columns": {
+        "user_email": "email",
+        "order_key":  "secret"
+      }
+    },
+
+    "wc_stock_notifications": {
+      "contains": "customerData",
+      "columns": { "user_email": "email" }
+    },
+
+    "posts": {
+      "rows": [
+        {
+          "description": "Orders stored as posts, before High-Performance Order Storage.",
+          "where": { "post_type": ["shop_order", "shop_order_refund", "shop_order_placehold"] },
+          "contains": "customerData",
+          "columns": {
+            "post_excerpt":  "personal",
+            "post_password": "secret"
+          }
+        }
+      ]
+    },
+
+    "comments": {
+      "rows": [
+        {
+          "description": "Order notes.",
+          "where": { "comment_type": ["order_note"] },
+          "contains": "customerData",
+          "columns": { "comment_content": "personal" }
+        }
+      ]
+    },
+
+    "@orderMeta": {
+      "metaKeys": {
+        "_billing_first_name":     "firstName",
+        "_billing_last_name":      "lastName",
+        "_billing_company":        "company",
+        "_billing_address_1":      "address",
+        "_billing_address_2":      "personal",
+        "_billing_city":           "city",
+        "_billing_postcode":       "postcode",
+        "_billing_email":          "email",
+        "_billing_phone":          "phone",
+        "_shipping_first_name":    "firstName",
+        "_shipping_last_name":     "lastName",
+        "_shipping_company":       "company",
+        "_shipping_address_1":     "address",
+        "_shipping_address_2":     "personal",
+        "_shipping_city":          "city",
+        "_shipping_postcode":      "postcode",
+        "_shipping_phone":         "phone",
+        "_customer_ip_address":    "ipAddress",
+        "_customer_user_agent":    "userAgent",
+        "_billing_address_index":  "personal",
+        "_shipping_address_index": "personal",
+        "_transaction_id":         "personal",
+        "_refund_reason":          "personal",
+        "_order_key":              "secret",
+        "_payment_tokens":         "personal",
+        "_coupon_usage_identities": "email",
+        "_wc_order_attribution_*": "personal",
+        "_wc_billing/*":    "personal",
+        "_wc_shipping/*":   "personal",
+        "_wc_other/*":      "personal",
+        "_wc_additional/*": "personal"
+      }
+    },
+
+    "postmeta": {
+      "metaKeys": {
+        "customer_email":   "email",
+        "_used_by":         "email",
+        "_used_by_email":   "email",
+        "_maybe_used_by_*": "email"
+      },
+      "description": "Coupons: the emails one is limited to, and who used it, as a user ID or a guest's email."
+    },
+
+    "usermeta": {
+      "metaKeys": {
+        "billing_first_name":  "firstName",
+        "billing_last_name":   "lastName",
+        "billing_company":     "company",
+        "billing_address_1":   "address",
+        "billing_address_2":   "personal",
+        "billing_city":        "city",
+        "billing_postcode":    "postcode",
+        "billing_email":       "email",
+        "billing_phone":       "phone",
+        "shipping_first_name": "firstName",
+        "shipping_last_name":  "lastName",
+        "shipping_company":    "company",
+        "shipping_address_1":  "address",
+        "shipping_address_2":  "personal",
+        "shipping_city":       "city",
+        "shipping_postcode":   "postcode",
+        "shipping_phone":      "phone",
+        "_wc_billing/*":    "personal",
+        "_wc_shipping/*":   "personal",
+        "_wc_other/*":      "personal",
+        "_wc_additional/*": "personal",
+        "_woocommerce_persistent_cart_*": "disposableData",
+        "_wc_email_verification_reset_proof_*": "disposableData"
+      }
+    }
+  },
+
+  "settings": {
+    "_wc_session_*": "disposableData",
+
+    "woocommerce_paypal_settings": {
+      "testmode":       { "testModeValue": "yes" },
+      "email":          "email",
+      "receiver_email": "email",
+      "identity_token": "secret",
+      "api_username":   "secret",
+      "api_password":   "secret",
+      "api_signature":  "secret"
+    }
+  },
+
+  "paths": {
+    "{uploads}/wc-logs": "disposableData"
+  }
+}

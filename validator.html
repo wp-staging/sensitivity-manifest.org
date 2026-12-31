@@ -1,0 +1,19 @@
+<small>Local check · Draft 7</small>
+<h1>Manifest validator</h1>
+<p>Check your JSON against <a href="/schema/v1.json">version 1</a>. Everything runs in this tab. The page never uploads or saves your input. Use field names only, never actual customer data or secrets.</p>
+<noscript>Enable JavaScript or <a href="/plugin-authors/#validate-locally">validate with Python</a>.</noscript>
+<section class="workspace" aria-label="Manifest editor">
+<div>
+<div class="tools"><label for="manifest">sensitivity-manifest.json</label><label class="picker">Open JSON<input id="file" type="file" accept=".json,application/json"></label></div>
+<textarea id="manifest" rows="17" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Manifest JSON" placeholder="Paste your manifest here"></textarea>
+<div class="tools"><button id="validate" disabled>Validate</button><button id="clear" disabled>Clear</button></div>
+</div>
+<div class="results">
+<small>Result</small>
+<div id="result" role="status" aria-live="polite">Loading the validator…</div>
+<p>Validation checks the structure. It cannot verify coverage, resolve storage paths or sanitize a copy.</p>
+<label for="platform">Try a working example</label>
+<select id="platform"><option value="wordpress">WordPress</option><option value="laravel">Laravel</option><option value="django">Django</option><option value="nextjs">Next.js</option><option value="go">Go · custom code</option></select>
+<button id="load" disabled>Load example</button>
+<p><a href="/frameworks/">Framework integration guide</a> · <a href="/spec/v1/">Field reference</a></p>
+</div></section>

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-18",
+  "platform": "wordpress",
+  "name": "fluentformpro",
+  "versions": ">=5.1 <6.0",
+  "description": "Fluent Forms Pro takes the payments: its transactions hold the payer's name and e-mail, billing and shipping addresses and charge ids, its subscriptions the vendor customer and subscription ids, and its order items the bought lines. Those are customer data and copy, the payer and the vendor ids treated. The gateway connection options hold the secret keys. One licence option holds the licence key of the plugin itself, another a cached licence response with the customer's name and e-mail.",
+  "tables": {
+    "fluentform_transactions": {
+      "contains": "customerData",
+      "columns": {
+        "payer_name":       "fullName",
+        "payer_email":      "email",
+        "billing_address":  "address",
+        "shipping_address": "address",
+        "payment_note":     "personal",
+        "transaction_hash": "personal",
+        "charge_id":        "personal",
+        "card_last_4":      "personal"
+      },
+      "description": "Payer name and e-mail, billing and shipping addresses, charge id and card last four."
+    },
+    "fluentform_subscriptions": {
+      "contains": "customerData",
+      "columns": {
+        "vendor_customer_id":     "personal",
+        "vendor_subscription_id": "personal",
+        "vendor_plan_id":         "personal",
+        "vendor_response":        "personal"
+      },
+      "description": "Vendor customer and subscription ids and the gateway response."
+    },
+    "fluentform_order_items": {
+      "contains": "customerData",
+      "description": "The bought lines of a submission."
+    },
+    "fluentform_form_meta": {
+      "description": "The Pro integrations save their feed settings and the per-form payment settings in the free plugin's form_meta; those rows hold API keys, bot tokens, secret webhook URLs and a custom Stripe account's secret key, and never leave.",
+      "rows": [
+        {
+          "where": {
+            "meta_key": [
+              "airtable_feed",
+              "airtable_v2_feed",
+              "amocrm_feed",
+              "automizy_feeds",
+              "campaign_monitor_feeds",
+              "cleverreach_feed",
+              "clicksend_sms_notification_feed",
+              "constantcontact_feed",
+              "convertkit_feed",
+              "discord_feed",
+              "fluentform_activecampaign_feed",
+              "fluentform_aweber_feed",
+              "fluentform_drip_feed",
+              "fluentform_getresponse_feed",
+              "fluentform_icontact_feed",
+              "fluentform_platformly_feed",
+              "fluentform_sendinblue_feed",
+              "fluentform_user_registration_feed",
+              "fluentform_webhook_feed",
+              "fluentform_zapier_feed",
+              "getgist_feed",
+              "google_sheet_notification_feed",
+              "hubspot_feed",
+              "insightly_feed",
+              "mailerlite_feed",
+              "mailjet_feed",
+              "mailster_feed",
+              "moosend_feeds",
+              "notion_feed",
+              "onepagecrm_feed",
+              "open_ai_feed",
+              "pipedrive_feed",
+              "salesforce_feed",
+              "sendfox_feeds",
+              "sms_notification_feed",
+              "telegram_feed",
+              "zohocrm_feed"
+            ]
+          },
+          "description": "The integration feed settings: API keys, bot tokens and secret webhook URLs of the connected services.",
+          "contains": "secrets"
+        },
+        {
+          "where": {
+            "meta_key": [
+              "_payment_settings"
+            ]
+          },
+          "description": "The per-form payment settings; a form on a custom Stripe account keeps its secret key here.",
+          "contains": "secrets"
+        }
+      ]
+    }
+  },
+  "settings": {
+    "fluentform_payment_settings_*": "secrets",
+    "__fluentformpro_license": "licenseKey",
+    "_ff_fluentform_pro_license_status_checking": "disposableData"
+  }
+}

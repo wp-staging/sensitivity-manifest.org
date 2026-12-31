@@ -1,0 +1,15 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "platform": "nextjs",
+  "name": "@acme/parcel-desk",
+  "tables": {
+    "shipment_events": {
+      "contains": "customerData",
+      "columns": {
+        "client_ip": "ipAddress",
+        "callback_token": "secret"
+      }
+    }
+  }
+}

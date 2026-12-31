@@ -1,0 +1,18 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "platform": "wordpress",
+  "name": "parcel-desk",
+  "tables": {
+    "parcel_recipients": {
+      "contains": "customerData",
+      "columns": {
+        "recipient_email": "email",
+        "delivery_note": "personal"
+      }
+    }
+  },
+  "settings": {
+    "parcel_api_token": "secret"
+  }
+}

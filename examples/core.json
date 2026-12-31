@@ -1,0 +1,76 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-25",
+  "platform": "wordpress",
+  "name": "wordpress",
+  "versions": ">=7.2 <8.0",
+  "description": "Accounts, comment authors and credentials WordPress itself stores.",
+
+  "tables": {
+    "users": {
+      "contains": "customerData",
+      "userColumn": "ID",
+      "columns": {
+        "user_login":          "username",
+        "user_nicename":       "username",
+        "user_email":          "email",
+        "user_url":            "personal",
+        "display_name":        "fullName",
+        "user_pass":           "secret",
+        "user_activation_key": "secret"
+      }
+    },
+
+    "usermeta": {
+      "contains": "customerData",
+      "userColumn": "user_id",
+      "metaKeys": {
+        "first_name":             "firstName",
+        "last_name":              "lastName",
+        "nickname":               "username",
+        "description":            "personal",
+        "session_tokens":         "secrets",
+        "_application_passwords": "secrets",
+        "_new_email":                "disposableData",
+        "community-events-location": "disposableData",
+        "{prefix}capabilities":   "notSensitive",
+        "{prefix}user_level":     "notSensitive"
+      }
+    },
+
+    "comments": {
+      "userColumn": "user_id",
+      "columns": {
+        "comment_author":       "fullName",
+        "comment_author_email": "email",
+        "comment_author_url":   "personal",
+        "comment_author_IP":    "ipAddress",
+        "comment_agent":        "userAgent"
+      }
+    },
+
+    "posts": {
+      "rows": [
+        {
+          "description": "Privacy requests: the requester's email is the post title.",
+          "where": { "post_type": ["user_request"] },
+          "contains": "disposableData"
+        }
+      ]
+    },
+
+    "postmeta": {}
+  },
+
+  "settings": {
+    "_transient_*":      "disposableData",
+    "_site_transient_*": "disposableData",
+    "mailserver_pass":   "secret"
+  },
+
+  "paths": {
+    "{uploads}/wp-personal-data-exports": "disposableData",
+    "{content}/cache": "disposableData"
+  }
+}

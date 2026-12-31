@@ -1,0 +1,8 @@
+node_modules/
+vendor/
+.npm-cache/
+public/
+.venv/
+*.png
+__pycache__/
+.DS_Store

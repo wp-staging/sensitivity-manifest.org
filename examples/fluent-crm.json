@@ -1,0 +1,97 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-18",
+  "platform": "wordpress",
+  "name": "fluent-crm",
+  "versions": ">=2.9 <3.0",
+  "description": "FluentCRM links each WordPress user to a CRM contact and tags it. The contacts, their custom fields, notes, memberships, companies and each contact's funnel state are customer data and copy, every value that identifies a person typed; the link from a user to its contact is left out for customers in both modes. Send tracking, click, event and funnel metrics and the short-link registry stay behind; ordinary campaigns, lists, tags, smart links with their click totals, funnels and terms are shop structure and copy, while a custom-email campaign row is one-to-one correspondence with one contact, left out in Remove mode and its correspondence emptied in Anonymize mode.",
+
+  "tables": {
+    "fc_subscribers": {
+      "contains": "customerData",
+      "columns": {
+        "first_name":     "firstName",
+        "last_name":      "lastName",
+        "email":          "email",
+        "phone":          "phone",
+        "address_line_1": "address",
+        "address_line_2": "personal",
+        "postal_code":    "postcode",
+        "city":           "city",
+        "ip":             "ipAddress",
+        "latitude":       "personal",
+        "longitude":      "personal",
+        "date_of_birth":  "personal",
+        "avatar":         "personal",
+        "hash":           "personal"
+      },
+      "description": "The contacts: names, e-mails, addresses, phones, IPs, coordinates and dates of birth."
+    },
+    "fc_subscriber_meta":        { "contains": "customerData", "columns": { "value": "personal" }, "description": "Custom fields hold arbitrary customer data in a key and value." },
+    "fc_subscriber_notes":       { "contains": "customerData", "columns": { "title": "personal", "description": "personal" } },
+    "fc_subscriber_pivot":       { "contains": "customerData", "description": "List, tag and funnel membership of each contact." },
+    "fc_campaign_emails":        { "contains": "disposableData", "description": "Per-recipient campaign tracking with notes and headers." },
+    "fc_contact_relations":      { "contains": "customerData", "columns": { "commerce_taxonomies": "personal", "commerce_coupons": "personal", "meta_col_1": "personal", "meta_col_2": "personal" } },
+    "fc_contact_relation_items": { "contains": "customerData", "columns": { "meta_col": "personal" }, "description": "The relation value is arbitrary customer data." },
+    "fc_funnel_subscribers":     { "contains": "customerData", "columns": { "notes": "personal" } },
+    "fc_funnel_metrics":         { "contains": "disposableData", "description": "Per-subscriber funnel notes and values." },
+    "fc_campaign_url_metrics":   { "contains": "disposableData", "description": "Click metrics carry the subscriber's IP, country and city." },
+    "fc_event_tracking":         { "contains": "disposableData", "description": "Per-subscriber event tracking; the value column holds arbitrary customer data." },
+    "fc_sequence_tracker":       { "contains": "customerData", "columns": { "notes": "personal" } },
+    "fc_companies": {
+      "contains": "customerData",
+      "columns": {
+        "name":        "company",
+        "email":       "email",
+        "phone":       "phone",
+        "postal_code": "postcode",
+        "city":        "city",
+        "address_line_1": "address",
+        "address_line_2": "personal",
+        "website":        "personal",
+        "logo":           "personal",
+        "linkedin_url":   "personal",
+        "facebook_url":   "personal",
+        "twitter_url":    "personal",
+        "description": "personal",
+        "meta":        "personal",
+        "hash":        "personal"
+      }
+    },
+    "fc_meta":                   { "contains": "customerData", "columns": { "value": "personal" }, "description": "Meta of any object, subscribers included." },
+    "fc_url_stores":             { "contains": "disposableData", "description": "The short-link registry; destinations can carry tracking identifiers." },
+    "fc_smart_links":            { "columns": { "notes": "personal" }, "description": "The smart links an admin set up: where each one leads and which tags and lists a click changes. Clicks are only counted; notes is free text." },
+
+    "fc_campaigns": {
+      "description": "Ordinary campaigns and funnel emails copy with their structure; a custom-email row is one-to-one correspondence with one contact.",
+      "rows": [
+        {
+          "where": { "type": ["custom_email_campaign"] },
+          "contains": "customerData",
+          "columns": {
+            "title":            "personal",
+            "slug":             "personal",
+            "email_subject":    "personal",
+            "email_pre_header": "personal",
+            "email_body":       "personal",
+            "settings":         "personal",
+            "utm_source":       "personal",
+            "utm_medium":       "personal",
+            "utm_campaign":     "personal",
+            "utm_term":         "personal",
+            "utm_content":      "personal"
+          },
+          "description": "The title, subject, pre-header, body, settings and UTM fields carry that one contact's data."
+        }
+      ]
+    },
+
+    "usermeta": {
+      "metaKeys": {
+        "fluentcrm*": "customerData"
+      },
+      "description": "The link from a WordPress user to its CRM contact and its tags."
+    }
+  }
+}

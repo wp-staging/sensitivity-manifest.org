@@ -1,0 +1,12 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-11",
+  "platform": "wordpress",
+  "name": "edd-jilt",
+  "description": "Jilt is no longer installed; its leftover connection options hold client and secret keys.",
+
+  "settings": {
+    "edd_jilt_*": "secrets"
+  }
+}

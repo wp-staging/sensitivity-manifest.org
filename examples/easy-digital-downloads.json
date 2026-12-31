@@ -1,0 +1,179 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-25",
+  "platform": "wordpress",
+  "name": "easy-digital-downloads",
+  "versions": ">=3.0 <4.0",
+  "description": "Customer data and credentials Easy Digital Downloads stores, in its own tables, in WordPress's, and in its settings.",
+
+  "tables": {
+    "edd_sessions":               { "contains": "disposableData" },
+    "edd_payment_tokens":         { "contains": "secrets", "description": "Gateway payment tokens; the creating add-on is no longer installed." },
+    "edd_pup_queue":              { "contains": "disposableData", "description": "Legacy e-mail queue naming customers; the creating add-on is no longer installed." },
+    "edd_uh_page_history":        { "contains": "disposableData", "description": "Legacy per-user page history; the creating add-on is no longer installed." },
+
+    "edd_logs":                   { "contains": "disposableData" },
+    "edd_logmeta":                { "contains": "disposableData" },
+    "edd_logs_emails":            { "contains": "disposableData" },
+    "edd_logs_emailmeta":         { "contains": "disposableData" },
+    "edd_logs_api_requests":      { "contains": "disposableData", "description": "Holds api_key, token and ip columns." },
+    "edd_logs_api_requestmeta":   { "contains": "disposableData" },
+    "edd_logs_file_downloads":    { "contains": "disposableData" },
+    "edd_logs_file_downloadmeta": { "contains": "disposableData" },
+
+    "edd_emails":                 { "contains": "notSensitive", "description": "The shop's reusable e-mail templates since 3.3, one row each, with placeholders where the customer's data goes. Sent mail is logged in edd_logs_emails." },
+    "edd_emailmeta":              { "metaKeys": { "recipients": "disposableData" }, "description": "Settings of the templates. recipients holds the staff addresses an admin notice goes to, or the word admin; without it the plugin uses its default address." },
+    "edd_notes":                  { "contains": "customerData", "columns": { "content": "personal" }, "description": "Notes on orders; the content is free-form customer data." },
+    "edd_notemeta":               { "contains": "customerData", "columns": { "meta_value": "personal" } },
+
+    "edd_notifications":          { "contains": "notSensitive" },
+    "edd_tax_rates":              { "contains": "notSensitive" },
+    "edd_adjustments":            { "contains": "notSensitive" },
+    "edd_adjustmentmeta":         { "contains": "notSensitive" },
+
+    "edd_order_adjustments":      { "contains": "customerData" },
+    "edd_order_adjustmentmeta":   { "contains": "customerData" },
+    "edd_order_items":            { "contains": "customerData" },
+    "edd_order_itemmeta":         { "contains": "customerData" },
+
+    "edd_orders": {
+      "contains": "customerData",
+      "columns": {
+        "email":       "email",
+        "ip":          "ipAddress",
+        "payment_key": "secret"
+      }
+    },
+
+    "edd_ordermeta": {
+      "contains": "customerData",
+      "metaKeys": {
+        "payment_meta":            "personal",
+        "user_info":               "personal",
+        "_edd_phone":              "phone",
+        "_edd_paypal_payer_email": "email",
+        "company_name":            "company",
+        "dispute_id":              "personal",
+        "user_history":            "personal",
+        "_edds_stripe_*":          "disposableData"
+      }
+    },
+
+    "edd_order_addresses": {
+      "contains": "customerData",
+      "columns": {
+        "name":        "fullName",
+        "address":     "address",
+        "address2":    "personal",
+        "city":        "city",
+        "postal_code": "postcode"
+      }
+    },
+
+    "edd_order_transactions": {
+      "contains": "customerData",
+      "columns": { "transaction_id": "personal" }
+    },
+
+    "edd_customers": {
+      "contains": "customerData",
+      "columns": {
+        "email": "email",
+        "name":  "fullName",
+        "notes": "personal"
+      }
+    },
+
+    "edd_customermeta": {
+      "contains": "customerData",
+      "metaKeys": {
+        "additional_email":             "email",
+        "company_name":                 "company",
+        "phone":                        "phone",
+        "last_login_ip":                "ipAddress",
+        "_edd_stripe_customer_id":      "personal",
+        "_edd_stripe_customer_id_test": "personal"
+      }
+    },
+
+    "edd_customer_addresses": {
+      "contains": "customerData",
+      "columns": {
+        "name":        "fullName",
+        "address":     "address",
+        "address2":    "personal",
+        "city":        "city",
+        "postal_code": "postcode"
+      }
+    },
+
+    "edd_customer_email_addresses": {
+      "contains": "customerData",
+      "columns": { "email": "email" }
+    },
+
+    "posts": {
+      "rows": [
+        {
+          "description": "Orders and logs from before Easy Digital Downloads 3.0.",
+          "where": { "post_type": ["edd_payment", "edd_log"] },
+          "contains": "disposableData"
+        }
+      ]
+    },
+
+    "postmeta": {
+      "metaKeys": {
+        "_edd_payment_*": "disposableData",
+        "_edd_log_*":     "disposableData",
+        "_edds_stripe_*": "disposableData"
+      }
+    },
+
+    "comments": {
+      "rows": [
+        {
+          "where": { "comment_type": ["edd_payment_note"] },
+          "contains": "customerData",
+          "columns": { "comment_content": "personal" }
+        }
+      ]
+    },
+
+    "usermeta": {
+      "metaKeys": {
+        "_edd_stripe_customer_id*": "customerData",
+        "edd_cart_token":           "disposableData",
+        "_edd_user_address":        "disposableData"
+      },
+      "rows": [
+        {
+          "description": "EDD stores its API keys as the meta key itself; the value only names the pair.",
+          "where": { "meta_value": ["edd_user_public_key", "edd_user_secret_key"] },
+          "contains": "secrets"
+        }
+      ]
+    }
+  },
+
+  "settings": {
+    "edd_connect_token": "secrets",
+
+    "edd_paypal_commerce_*":            "secrets",
+    "edd_paypal_live_merchant_details": "secrets",
+    "edd_paypal_plans":                 "disposableData",
+
+    "edd_settings": {
+      "paypal_email":              "email",
+      "from_email":                "email",
+      "admin_notice_emails":       "personal",
+      "banned_emails":             "personal",
+      "paypal_live_api_username":  "secret",
+      "paypal_live_api_password":  "secret",
+      "paypal_live_api_signature": "secret",
+      "paypal_identity_token":     "secret",
+      "paypal_live_client_secret": "secret"
+    }
+  }
+}

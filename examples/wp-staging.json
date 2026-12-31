@@ -1,0 +1,15 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "updated": "2026-12-26",
+  "platform": "wordpress",
+  "name": "wp-staging",
+  "description": "What WP STAGING itself stores that a copy has no use for: unsent analytics events, the licence of the site, whose status holds the buyer's e-mail, and the wrapped keys of its encrypted backups. The receiving site keeps its own licence and backup keys.",
+
+  "settings": {
+    "wpstg_analytics_event_*": "disposableData",
+    "wpstg_license_key": "secrets",
+    "wpstg_license_status": "secrets",
+    "wpstg_site_backup_keys": "secrets"
+  }
+}

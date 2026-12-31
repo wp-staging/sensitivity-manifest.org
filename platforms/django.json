@@ -1,0 +1,15 @@
+{
+  "$schema": "https://sensitivity-manifest.org/schema/v1.json",
+  "manifestVersion": 1,
+  "platform": "django",
+  "name": "parcel_desk",
+  "tables": {
+    "dispatch_shipment": {
+      "contains": "customerData",
+      "columns": {
+        "recipient_name": "fullName",
+        "instructions": "personal"
+      }
+    }
+  }
+}
