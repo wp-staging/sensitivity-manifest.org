@@ -27,6 +27,14 @@ h1+p,.hero p{font-size:20px;line-height:1.55;max-width:70ch}
 .actions{justify-content:start;margin-top:32px;font-weight:650}
 .actions a:first-child{padding:13px 20px;color:white;background:var(--green);border-radius:6px;text-decoration:none}
 .actions a:first-child:hover{background:var(--ink)}
+.hero .actions{gap:12px;margin:22px 0 16px}
+.actions .marketplace{padding:13px 20px;color:white;background:var(--rust);border-radius:6px;text-decoration:none}
+.actions .marketplace:hover{background:#812908}
+.install-links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.install figcaption{padding:8px 14px}
+.hero .install pre{padding:14px}
+.install button{min-width:76px;min-height:36px}
+@media(max-width:520px){.hero .actions a{width:100%;text-align:center}.install figcaption{font-size:12px}.install button{min-height:44px}}
 .paths,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .paths a{padding:32px 26px 36px 0;font-size:16px}
 .paths strong{display:block;font-size:29px;margin:12px 0}

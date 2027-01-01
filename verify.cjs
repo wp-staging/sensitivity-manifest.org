@@ -20,12 +20,29 @@ const urls=[...fs.readFileSync('public/sitemap.xml','utf8').matchAll(/<loc>(.*?)
  await p.goto(u)
  const check=await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelectorAll('h1').length,document.querySelector('link[rel=canonical]').href,document.querySelectorAll('button[hidden]').length])
  assert.deepEqual(check,[width,1,u,0])
- for(const block of await p.locator('figure pre code').all())JSON.parse(await block.textContent())
+ for(const block of await p.locator('figure:not(.snippet) pre code').all())JSON.parse(await block.textContent())
+ if(width===1440 && ['/tools/','/ai-agents/','/plugin-authors/','/spec/v1/'].includes(new URL(u).pathname)){
+   const snippets=await p.locator('figure.snippet').all()
+   assert.ok(snippets.length>0)
+   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}}))
+   for(const snippet of snippets){
+     await snippet.locator('button').click()
+     const value=await p.evaluate(()=>window.copied)
+     assert.equal(value,await snippet.locator('code').textContent())
+     assert.ok(value.length>0)
+   }
+ }
+ if(u===origin+'/tools/'){
+   assert.ok(await p.locator('figure.snippet code').evaluateAll(nodes=>nodes.some(n=>n.textContent.startsWith('        with:'))))
+ }
  if(u===origin+'/'){
  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>window.copied=t}}))
- await p.locator('button').click()
- assert.deepEqual(JSON.parse(await p.evaluate(()=>window.copied)),JSON.parse(fs.readFileSync('starter.json')))
  if(width!==320)await p.screenshot({path:'home'+width+'.png',fullPage:true})
+ assert.equal(await p.getByRole('link',{name:/GitHub Marketplace/}).getAttribute('href'),'https://github.com/marketplace/actions/validate-sensitivity-manifest')
+ await p.getByRole('button',{name:'Copy workflow step'}).click()
+ assert.equal(await p.evaluate(()=>window.copied),'- name: Validate Sensitivity Manifest\n  uses: wp-staging/sensitivity-manifest.org@v1.0.0')
+ await p.locator('figure:not(.snippet) button').click()
+ assert.deepEqual(JSON.parse(await p.evaluate(()=>window.copied)),JSON.parse(fs.readFileSync('starter.json')))
  }
  if(u===origin+'/validator/'){
    await p.waitForFunction(()=>!document.getElementById('validate').disabled, null, {timeout:3000})

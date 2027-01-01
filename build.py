@@ -35,6 +35,8 @@ def snippet(section,data):
 def slug(t):return re.sub('[^a-z0-9]+','-',t.lower()).strip('-')
 nav={'/spec/v1/':'Specification','/frameworks/':'Frameworks','/plugin-authors/':'Plugin authors','/site-owners/':'Site owners','/examples/':'Examples','/faq/':'FAQ','/validator/':'Validator'}
 pages={}
+marketplace='https://github.com/marketplace/actions/validate-sensitivity-manifest'
+release='https://github.com/wp-staging/sensitivity-manifest.org/releases/tag/v1.0.0'
 def page(path,title,description,body,active=''):
     links=''.join(f'<a href="{u}"'+(' aria-current="page"' if u==(active or path) else '')+'>'+n+'</a>' for u,n in nav.items())
     heads=re.findall('<h2>(.*?)</h2>',body)
@@ -59,12 +61,21 @@ page('/validator/','Validate a Sensitivity Manifest','Validate a JSON manifest a
 page('/','A data map for staging and development','Describe sensitive data in WordPress plugins, frameworks and custom applications. Validate JSON locally before preparing staging copies or AI sandboxes.',f'''
 <section class="hero"><div><small>Open format &nbsp; / &nbsp; Version 1</small>
 <h1>Where does your software store sensitive data?</h1>
-<p>A Sensitivity Manifest tells staging tools which tables, settings and files hold personal data or secrets. We recommend it for WordPress plugins, <a href="/frameworks/">other frameworks and custom code</a> that supply data to development environments or AI sandboxes.</p>
-<div class="actions"><a href="/validator/">Validate a manifest →</a><a href="/spec/v1/">Read the specification</a></div></div>
+<p>Map personal data and secrets before copying a site for development or an AI sandbox. We recommend a Sensitivity Manifest for WordPress plugins, <a href="/frameworks/">other frameworks and custom code</a>.</p>
+<div class="actions"><a href="/validator/">Validate a manifest →</a><a class="marketplace" href="{marketplace}">GitHub Marketplace ↗</a></div>
+<figure class="snippet install">
+<figcaption>GitHub Actions · YAML<button type="button" aria-label="Copy workflow step" hidden>Copy</button></figcaption>
+<pre tabindex="0"><code>- name: Validate Sensitivity Manifest
+  uses: <span>wp-staging/sensitivity-manifest.org@v1.0.0</span></code></pre>
+</figure>
+<div class="install-links"><a href="/tools/#add-a-github-action">Full workflow</a><a href="{release}">Release v1.0.0</a><a href="/spec/v1/">Specification</a></div></div>
 {code(Path('starter.json').read_text())}</section>
 <div class="paths"><a href="/site-owners/"><small>01 &nbsp; Site owners</small><strong>Check a copy ↗</strong>Find out what a developer or AI agent could see before you share a site.</a>
 <a href="/examples/"><small>02 &nbsp; Plugin authors</small><strong>Study real examples ↗</strong>Explore 14 manifests, from WordPress core to WooCommerce order metadata.</a>
 <a href="/schema/v1.json"><small>03 &nbsp; Tool builders</small><strong>Get the schema ↗</strong>Check version 1 files in your editor or build pipeline with JSON Schema Draft 7.</a></div>
+<div class="paths"><a href="/tools/"><small>Developer tools</small><strong>Run checks in CI →</strong>Copy a GitHub Actions workflow or download the offline CLI.</a>
+<a href="/ai-agents/"><small>AI assistants</small><strong>Claude Code &amp; Codex →</strong>Trace storage writes and review a draft manifest using synthetic data.</a>
+<a href="/projects/"><small>Community</small><strong>Explore projects →</strong>Find readers and validators or submit your own integration.</a></div>
 <p class="note">The manifest describes the data. The tool decides how to handle it. <a href="https://wp-staging.com/clean-room/">Clean Room in WP Staging Pro</a> is the reference implementation.</p>''')
 tokens={'starter':code(Path('starter.json').read_text()),
 'tables':snippet('Tables',{'tables':{'parcel_logs*':{'contains':'disposableData'},**starter['tables']}}),
@@ -75,8 +86,15 @@ tokens={'starter':code(Path('starter.json').read_text()),
 meanings={'email':'An email address, such as a billing contact.','username':'An account login or handle.','firstName':'A given name.','lastName':'A family name.','fullName':'A complete name stored as one value.','company':'A customer’s business or organization.','phone':'A telephone number, including any dialing prefix.','address':'A street or delivery address.','city':'The locality in a contact address.','postcode':'A postal or ZIP code.','ipAddress':'A network address recorded for a visitor or device.','userAgent':'A client identifier such as a browser user-agent string.'}
 for key,word in [('categories','contains'),('types','type')]:
     tokens[key]='<dl>'+''.join('<dt><code>'+v['const']+'</code></dt><dd>'+e(v.get('description') or meanings[v['const']])+'</dd>' for v in schema['definitions'][word]['oneOf'])+'</dl>'
+def render_example(renderer,tokens,index,options,env):
+    token=tokens[index]
+    label={'sh':'Shell','yaml':'YAML','text':'Instructions','sql':'SQL'}.get(token.info.strip(),'Example')
+    return f'<figure class="snippet"><figcaption>{label}<button type="button" hidden>Copy</button></figcaption><pre tabindex="0"><code>{e(token.content.rstrip(chr(10)))}</code></pre></figure>\n'
+
 md=MarkdownIt()
+md.add_render_rule('fence',render_example)
 for source,route,title,description in [
+    ('projects','/projects/','Projects using Sensitivity Manifest','Explore readers, validators and tools for Sensitivity Manifest v1. Submit an integration with public evidence.'),
     ('tools','/tools/','CLI and GitHub Action','Validate Sensitivity Manifest v1 offline with Node.js or check multiple manifests in GitHub Actions.'),
     ('agents','/ai-agents/','Claude Code and Codex guide','Trace storage writes, draft a Sensitivity Manifest and review coverage with Claude Code or Codex.')
 ]:
